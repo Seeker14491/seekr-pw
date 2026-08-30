@@ -1,70 +1,169 @@
 ---
-import "../style.css";
+import "../home.css";
+
+const distanceLinks = [
+  { href: "https://seekr.pw/distance-log/", label: "World Record Log" },
+  { href: "https://holdgrip.seekr.pw/", label: "Hold Grip" },
+  { href: "/distance-mechanics/index.html", label: "Mechanics" },
+  {
+    href: "https://distance-db-sql.seekr.pw/",
+    label: "Database Querier (SQL)",
+  },
+  {
+    href: "https://cloud.hasura.io/public/graphiql?endpoint=https%3A%2F%2Fdistance-db-hasura.seekr.pw%2Fv1%2Fgraphql",
+    label: "Database GraphQL API",
+    target: "_blank",
+  },
+  {
+    href: "https://www.dropbox.com/scl/fi/6fgt3bkbwrjaovdiabhu5/The-Ultimate-Distance-Controller-Binds-Guide.paper?rlkey=n6i8vjhfl1vjanjvoba0606pk&st=z03mham5&dl=0",
+    label: "Controller Binds Guide",
+    target: "_blank",
+  },
+  { href: "./distance-pr/", label: "Power Rankings (archived)" },
+];
+
+const genshinLinks = [
+  { href: "https://genshin.seekr.pw/", label: "Genshin Schedule" },
+  {
+    href: "https://genshin-substat-chart.vercel.app/",
+    label: "Genshin Substat Chart",
+  },
+];
+
+const miscLinks = [
+  { href: "https://ping-pong.seekr.pw/", label: "Ping Pong Tracker" },
+];
+
+const linkClasses =
+  "inline-flex text-xl leading-snug font-medium text-white underline decoration-white/35 underline-offset-6 transition-colors hover:text-amber-300 hover:decoration-amber-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 sm:text-2xl";
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Astro description" />
+    <meta
+      name="description"
+      content="Projects, tools, and resources maintained by Seekr."
+    />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>Seekr's Webpage</title>
   </head>
-  <body>
-    <div class="container" id="distance">
-      <h3>Distance</h3>
+  <body class="min-h-screen bg-zinc-950 font-gudea text-white antialiased">
+    <main>
+      <h1 class="sr-only">Seekr's projects</h1>
 
-      <ul class="link-list">
-        <li><a href="https://seekr.pw/distance-log/">World Record Log</a></li>
-        <li><a href="https://holdgrip.seekr.pw/">Hold Grip</a></li>
-        <li><a href="/distance-mechanics/index.html">Mechanics</a></li>
-        <li>
-          <a href="https://distance-db-sql.seekr.pw/">Database Querier (SQL)</a>
-        </li>
-        <li>
-          <a
-            href="https://cloud.hasura.io/public/graphiql?endpoint=https%3A%2F%2Fdistance-db-hasura.seekr.pw%2Fv1%2Fgraphql"
-            target="_blank">Database GraphQL API</a
+      <section
+        id="distance"
+        aria-labelledby="distance-heading"
+        class="relative isolate overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 -z-20 bg-[url('/distance-pointy.jpg')] bg-cover bg-center"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 -z-10 bg-linear-to-r from-zinc-950/95 via-zinc-950/80 to-zinc-950/55"
+        ></div>
+
+        <div class="mx-auto max-w-6xl px-6 py-12 sm:px-8 lg:px-12">
+          <h2
+            id="distance-heading"
+            class="text-3xl font-semibold tracking-tight sm:text-4xl"
           >
-        </li>
-        <li>
-          <a
-            href="https://www.dropbox.com/scl/fi/6fgt3bkbwrjaovdiabhu5/The-Ultimate-Distance-Controller-Binds-Guide.paper?rlkey=n6i8vjhfl1vjanjvoba0606pk&st=z03mham5&dl=0"
-            target="_blank"
+            Distance
+          </h2>
+
+          <ul
+            class="mt-7 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3"
           >
-            Controller Binds Guide
-          </a>
-        </li>
-        <li><a href="./distance-pr/">Power Rankings (archived)</a></li>
-      </ul>
-    </div>
+            {
+              distanceLinks.map(({ href, label, target }) => (
+                <li>
+                  <a
+                    href={href}
+                    target={target}
+                    rel={target === "_blank" ? "noopener noreferrer" : undefined}
+                    class={linkClasses}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
 
-    <div class="container" id="misc">
-      <h3>Genshin Impact</h3>
+      <section
+        id="genshin"
+        aria-labelledby="genshin-heading"
+        class="relative isolate overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 -z-20 bg-[url('/genshin-dragonspine.webp')] bg-cover bg-center"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 -z-10 bg-linear-to-r from-sky-950/95 via-slate-950/80 to-slate-950/50"
+        ></div>
 
-      <ul class="link-list">
-        <li><a href="https://genshin.seekr.pw/">Genshin Schedule</a></li>
-        <li>
-          <a href="https://genshin-substat-chart.vercel.app/"
-            >Genshin Substat Chart</a
+        <div class="mx-auto max-w-6xl px-6 py-12 sm:px-8 lg:px-12">
+          <h2
+            id="genshin-heading"
+            class="text-3xl font-semibold tracking-tight sm:text-4xl"
           >
-        </li>
-      </ul>
-    </div>
+            Genshin Impact
+          </h2>
 
-    <div class="container" id="misc">
-      <h3>Misc</h3>
-
-      <ul class="link-list">
-        <li><a href="https://ping-pong.seekr.pw/">Ping Pong Tracker</a></li>
-        <!-- <li>
-          <a href="https://neodash-hall-of-fame.seekr.pw/"
-            >Neodash Hall of Fame</a
+          <ul
+            class="mt-7 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3"
           >
-        </li> -->
-      </ul>
-    </div>
+            {
+              genshinLinks.map(({ href, label }) => (
+                <li>
+                  <a href={href} class={linkClasses}>
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section
+        id="misc"
+        aria-labelledby="misc-heading"
+        class="bg-zinc-900"
+      >
+        <div class="mx-auto max-w-6xl px-6 py-12 sm:px-8 lg:px-12">
+          <h2
+            id="misc-heading"
+            class="text-3xl font-semibold tracking-tight sm:text-4xl"
+          >
+            Misc
+          </h2>
+
+          <ul
+            class="mt-7 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {
+              miscLinks.map(({ href, label }) => (
+                <li>
+                  <a href={href} class={linkClasses}>
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+    </main>
   </body>
 </html>

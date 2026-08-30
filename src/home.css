@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "gudearegular";
+  src:
+    url("/gudea-regular-webfont.woff2") format("woff2"),
+    url("/gudea-regular-webfont.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-gudea: "gudearegular", ui-sans-serif, system-ui, sans-serif;
+}
